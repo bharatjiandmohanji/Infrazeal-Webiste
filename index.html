@@ -18,6 +18,13 @@ a{color:inherit;text-decoration:none}a:hover{color:#ff5a5a}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 details[open] .faq-mark{transform:rotate(45deg)}
 input,select,textarea,button{font:inherit}
+.nm-wrap{display:flex;flex-direction:column;gap:14px;max-width:100%}
+.nm-text{position:relative;font-family:Jost,system-ui,sans-serif;font-size:clamp(24px,4.4vw,42px);font-weight:700;letter-spacing:0.07em;line-height:1.1;color:#fff}
+.nm-text .nm-red{color:#ff4d4d}
+.nm-text::after{content:attr(data-text);position:absolute;left:0;right:0;top:0;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(100deg,transparent 0%,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%,transparent 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nmshine 4s ease-in-out infinite}
+.nm-rule{height:4px;border-radius:2px;margin-right:0.07em;font-size:clamp(24px,4.4vw,42px);background:linear-gradient(100deg,transparent 0%,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%,transparent 100%) 100% 0/250% 100% no-repeat,#c00000;animation:nmshine 4s ease-in-out infinite}
+@keyframes nmshine{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion: reduce){.nm-text::after{display:none}.nm-rule{animation:none;background:#c00000}}
 </style>
 
 <style>html{scroll-behavior:smooth}[hidden]{display:none !important}img{max-width:100%}</style>
@@ -45,8 +52,11 @@ input,select,textarea,button{font:inherit}
     <img src="images/hero-mep-model.jpg" alt="3D MEP coordination model showing colour-coded ducts, pipes, cable trays and structure" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%">
     <div class="hero-shade" style="position: absolute; inset: 0"></div>
     <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 130px 24px 150px">
-      <div style="max-width: 600px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
-        <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: #ff6b6b"><span style="width: 36px; height: 3px; background: #c00000"></span>INFRAZEAL BIM SOLUTIONS</div>
+      <div style="max-width: 780px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
+        <div class="nm-wrap">
+          <div class="nm-text" data-text="INFRAZEAL BIM SOLUTIONS">INFRAZEAL <span class="nm-red">BIM</span> SOLUTIONS</div>
+          <div class="nm-rule"></div>
+        </div>
         <h1 style="margin: 0; font-family: Jost, system-ui, sans-serif; font-size: 4rem; line-height: 1.05; font-weight: 600; letter-spacing: -0.01em">Resolve it in the model.<br><span style="color: #ff4545">Not on site.</span></h1>
         <p style="margin: 0; font-size: 19px; color: #e0e0e0; max-width: 520px">An MEP-focused BIM partner for design and construction teams in the US and UK. We turn design intent into coordinated, buildable information, from first model to handover.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 14px">
